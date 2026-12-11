@@ -101,7 +101,7 @@ At least one context per action is recommended. An action can have multiple cont
 
 #### Optional `contexts.txt` file
 
-Use an optional `contexts.txt` file to keep reusable contexts, one `@context` per line. The file may include contexts that no record currently uses. A context tag in a record is valid whether or not it appears in the file.
+Keep a list of reusable contexts in an optional `contexts.txt` file, one `@context` per line. Refer to it when tagging actions, and add new contexts you want to reuse.
 
 ```txt
 @home
