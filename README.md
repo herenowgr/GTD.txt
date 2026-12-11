@@ -349,4 +349,4 @@ The original GTD.txt specification is licensed under the [Creative Commons Attri
 
 Inspired by [todo.txt](https://github.com/todotxt/todo.txt), created by Gina Trapani and its contributors, and by David Allen's [Getting Things Done](https://gettingthingsdone.com/) methodology.
 
-GTD.txt is an independent format proposal, not an official product or endorsement of either project.
+GTD and Getting Things Done are registered trademarks of the David Allen Company. GTD.txt is an independent format proposal and is not affiliated with or endorsed by the David Allen Company or the todo.txt project.
