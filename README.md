@@ -124,7 +124,7 @@ In `projects.txt`, each entry describes a desired outcome and has exactly one pr
 
 ```txt
 2026-12-10 Host a memorable New Year's Eve party +new_years_eve
-2026-12-10 Kitchen renovation completed +kitchen
+2026-12-10 Kitchen renovation +kitchen
 ```
 
 Actions and waiting items can belong to more than one project. A `+project` tag links to the active project with that exact tag, if one exists. Tags without a matching active project remain valid, including tags imported from todo.txt. A project needs an `id:` only if another record refers to it by ID.
