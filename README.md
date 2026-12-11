@@ -97,7 +97,17 @@ Contexts describe the conditions under which an action can be done. Use tags suc
 2026-12-10 Sort family photos @home @computer
 ```
 
-At least one context per action is recommended. An action can have multiple contexts. Contexts remain optional for compatibility with todo.txt. Context names are case-sensitive and contain no whitespace. No separate context file is needed.
+At least one context per action is recommended. An action can have multiple contexts. Contexts remain optional for compatibility with todo.txt. Context names are case-sensitive and contain no whitespace.
+
+#### Optional `contexts.txt` file
+
+Use an optional `contexts.txt` file to keep reusable contexts, one `@context` per line. The file may include contexts that no record currently uses. A context tag in a record is valid whether or not it appears in the file.
+
+```txt
+@home
+@phone
+@shopping
+```
 
 #### Energy
 
