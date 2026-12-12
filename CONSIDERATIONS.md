@@ -40,8 +40,9 @@ Metadata values contain no literal whitespace. Apps need a consistent way to han
 
 ## Linked files
 
-- Resolve a `file:` path from the collection's directory. Do not open a path that is absolute or leads outside the collection, for example through `..`. Keep such a value unchanged in the line and show it as an invalid link.
+- Resolve a `file:` path from the collection's directory. Decode `%20` and any other percent-encoding first, then check the path: do not open a path that is absolute or leads outside the collection, for example through `..` or `%2E%2E`. Keep such a value unchanged in the line and show it as an invalid link.
 - Write paths with `/` as the folder separator.
+- Treat paths as case-sensitive. Write a `file:` path exactly as the file and folder names are spelled: Windows treats `Files/` and `files/` as the same folder, but WebDAV servers and Android usually do not.
 - When importing a file into the collection, suggest `files/` as its folder, and let the user choose a subfolder of it. Suggest a whitespace-free filename, so that the path needs no `%20`.
 
 ## Checklists
@@ -51,6 +52,7 @@ Metadata values contain no literal whitespace. Apps need a consistent way to han
 - When the user checks or unchecks an item, change only the prefix: add `x ` at the beginning of the line, or remove it. Leave the rest of the line, every other line, and the line endings unchanged.
 - Treat `+project`, `@context`, dates and `key:value` fields in a checklist item as plain text.
 - Open a linked checklist with the usual `file:` rules. An app MAY show a linked file in `checklists/` in its own checklist view instead of passing it to another app.
+- If a record links to a checklist that does not exist, show the link as missing and offer to create the checklist, for example from a template. Keep the link in the line until the user changes it.
 - Several records and several devices can change the same checklist. Before writing it, check whether it changed since it was read, as for the lists (see [Moving records between files](#moving-records-between-files)), so that a check made on one device is not undone by another.
 - Checklists are the `.txt` files directly in `checklists/`, and templates are the `.txt` files in `checklists/templates/`. Files in `checklists/templates/` are templates, not checklists in use. Apps SHOULD show them apart from the other checklists, and SHOULD NOT look for checklists in other subfolders.
 - When the user creates a checklist from a template, first copy the template to an unused path in `checklists/`, writing only if that path does not exist yet. Remove any `x ` prefixes in the copy. If the user asked to link the new checklist to a task or project, add the `file:` link only after the copy has succeeded.

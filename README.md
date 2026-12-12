@@ -40,7 +40,7 @@ A calendar can be managed separately and requires no dedicated GTD.txt file. Lin
 4. **Reflect:** regularly review actions, projects, waiting items, deferred ideas, and horizons.
 5. **Engage:** choose an available action based on context, time, energy, and priority.
 
-The weekly review is a practice, not an additional file or metadata field.
+The weekly review is a practice, not an additional file or metadata field. It needs no file, but you can guide it with an optional checklist (see [Optional checklists](#optional-checklists)).
 
 ## The todo.txt foundation
 
