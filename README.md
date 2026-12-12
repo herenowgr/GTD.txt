@@ -347,6 +347,10 @@ Traditional todo.txt tools can still interpret common fields. They may not under
 
 Views, notifications, synchronization, and automation are outside the specification.
 
+## Considerations for apps
+
+Applications that read and write GTD.txt files face practical questions the format leaves open, such as preserving unknown fields, handling values with spaces, generating IDs across devices, and moving records safely between files. [CONSIDERATIONS.md](CONSIDERATIONS.md) collects recommended answers. It is guidance for implementers, not part of the format.
+
 ## Specification status
 
 **Version 1.0 draft**
