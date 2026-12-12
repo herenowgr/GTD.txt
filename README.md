@@ -30,7 +30,7 @@ GTD.txt defines the following nine lists. A missing file is equivalent to an emp
 | `horizons.txt` | Areas of focus, goals, vision, purpose and principles |
 | `done.txt` | Archived completed and cancelled records |
 
-A calendar and checklists can be managed separately; neither requires a dedicated GTD.txt file.
+A calendar can be managed separately and requires no dedicated GTD.txt file. Linked files belong in a `files/` folder next to the lists (see [Links and files](#links-and-files)), and checklists in an optional `checklists/` folder (see [Optional checklists](#optional-checklists)).
 
 ## The workflow
 
@@ -169,7 +169,7 @@ When its threshold date arrives or passes, the record returns to `inbox.txt` for
 
 ```txt
 2026-12-10 Electricity provider contact information
-2026-12-10 Appliance warranty file:documents/warranty.pdf
+2026-12-10 Appliance warranty file:files/warranty.pdf
 2026-12-10 Documentation url:https://example.org/docs
 ```
 
@@ -213,7 +213,7 @@ In a `key:value` field, the first colon separates the key from the value. The va
 | `who:` | `who:Maria` | Person or organization being waited on |
 | `h:` | `h:2` | Horizon number (2–5) |
 | `url:` | `url:https://example.org` | External web link |
-| `file:` | `file:docs/plan.pdf` | Local file or notes |
+| `file:` | `file:files/plan.pdf` | Local file or notes |
 | `status:` | `status:cancelled` | Cancelled rather than completed |
 | `from:` | `from:projects` | Archive source other than todo.txt |
 
@@ -293,10 +293,44 @@ Estimates use minutes (`m`) or hours (`h`) to help choose actions that fit the a
 
 ```txt
 2026-12-10 Read documentation url:https://example.org/docs
-2026-12-10 Prepare proposal file:notes/ideas.txt file:documents/brief.pdf
+2026-12-10 Prepare proposal file:files/ideas.txt file:files/proposal/brief.pdf
 ```
 
-Multiple `url:` and `file:` fields are allowed on one record. Notes are ordinary files, not a separate metadata type. Use relative file paths for portability, preferably relative to the collection's directory. Metadata values contain no literal whitespace.
+Multiple `url:` and `file:` fields are allowed on one record. Notes are ordinary files, not a separate metadata type. Metadata values contain no literal whitespace.
+
+A `file:` path is relative to the collection's directory, the directory that holds the lists, and must point to a file inside it. Folders are separated with `/`, also on Windows. Absolute paths and paths that lead outside the collection, such as `../taxes.pdf`, are not valid `file:` values.
+
+Keep linked files in a `files/` folder next to the lists. Subfolders such as `files/proposal/` can group related files. Links to files elsewhere in the collection are also valid.
+
+## Optional checklists
+
+Checklists are ordinary files. They support GTD practices such as the weekly review, so they have their own optional `checklists/` folder, next to `todo.txt` and `files/`. A checklist is not a GTD list and holds no records.
+
+Create one `<name>.txt` file per checklist directly in `checklists/`, with one item per line. Blank lines between items can improve readability. To check an item, add a lowercase `x` followed by a space (`x `) at the beginning of the line. To uncheck it, remove that prefix. In a checklist, `x ` marks a checked item rather than a closed record, and the item stays in the checklist.
+
+```txt
+x Passport
+x Phone charger
+Toothbrush
+
+Rain jacket
+```
+
+A checklist can stand alone, or a task or project can link to it with `file:`, like any other file:
+
+```txt
+2026-12-10 Pack for the trip +summer_trip file:checklists/packing.txt
+```
+
+Records that link to the same file share its checks. Completing the task or project is a separate step: checking every item does not complete the record, and completing the record does not change the checklist.
+
+Unchecked templates can optionally be kept in `checklists/templates/`, the only subfolder of `checklists/`. To use a template, copy it to a new checklist and check items in the copy. For a trip to Athens, copy `checklists/templates/packing.txt` to `checklists/athens-packing.txt` and link the copy:
+
+```txt
+2026-12-10 Pack for Athens +athens_trip file:checklists/athens-packing.txt
+```
+
+The template stays unchecked for the next trip.
 
 ## Completion and cancellation
 
