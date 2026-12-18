@@ -1,0 +1,190 @@
+[
+  {
+    "name": "A no-break space separates a context from the description",
+    "file": "todo.txt",
+    "line": "Call\u00a0@phone",
+    "expected": {
+      "record": { "description": "Call", "status": "open", "projects": [], "contexts": ["phone"], "metadata": [] }
+    }
+  },
+  {
+    "name": "Description tokens are joined with ordinary spaces without changing the source line",
+    "file": "todo.txt",
+    "line": "  Email\u00a0@office\tMaria  about the invoice\u00a0",
+    "expected": {
+      "record": { "description": "Email Maria about the invoice", "status": "open", "projects": [], "contexts": ["office"], "metadata": [] }
+    }
+  },
+  {
+    "name": "An x followed by a tab leaves the record open",
+    "file": "todo.txt",
+    "line": "x\tReturn the keys",
+    "expected": {
+      "record": { "description": "x Return the keys", "status": "open", "projects": [], "contexts": [], "metadata": [] }
+    }
+  },
+  {
+    "name": "Unicode tag names include their trailing punctuation",
+    "file": "todo.txt",
+    "line": "Meet +café-renovation @café.",
+    "expected": {
+      "record": { "description": "Meet", "status": "open", "projects": ["café-renovation"], "contexts": ["café."], "metadata": [] }
+    }
+  },
+  {
+    "name": "ASCII metadata keys accept Unicode values",
+    "file": "waitingfor.txt",
+    "line": "Receive confirmation who:Renée_Wilson source:team_ops",
+    "expected": {
+      "record": {
+        "description": "Receive confirmation",
+        "status": "open",
+        "projects": [],
+        "contexts": [],
+        "metadata": [
+          { "key": "who", "value": "Renée_Wilson" },
+          { "key": "source", "value": "team_ops" }
+        ]
+      }
+    }
+  },
+  {
+    "name": "A non-ASCII key, time, and empty Note stay in the description",
+    "file": "todo.txt",
+    "line": "Note: check Résumé:updated at 10:30",
+    "expected": {
+      "record": { "description": "Note: check Résumé:updated at 10:30", "status": "open", "projects": [], "contexts": [], "metadata": [] }
+    }
+  },
+  {
+    "name": "Bare URLs stay in the description and explicit URLs keep escapes and colons",
+    "file": "todo.txt",
+    "line": "Read HTTPS://example.org url:https://example.org:8443/My%20Report",
+    "expected": {
+      "record": {
+        "description": "Read HTTPS://example.org",
+        "status": "open",
+        "projects": [],
+        "contexts": [],
+        "metadata": [{ "key": "url", "value": "https://example.org:8443/My%20Report" }]
+      }
+    }
+  },
+  {
+    "name": "An at sign is a context only at the start of a token",
+    "file": "todo.txt",
+    "line": "Email @Maria or name@example.org",
+    "expected": {
+      "record": { "description": "Email or name@example.org", "status": "open", "projects": [], "contexts": ["Maria"], "metadata": [] }
+    }
+  },
+  {
+    "name": "A malformed parent ID remains in the record and does not block the action",
+    "file": "todo.txt",
+    "line": "Read the notes parent:abc",
+    "expected": {
+      "record": { "description": "Read the notes", "status": "open", "projects": [], "contexts": [], "metadata": [{ "key": "parent", "value": "abc" }], "relationshipWarning": "Invalid parent ID: abc" },
+      "available": true
+    }
+  },
+  {
+    "name": "An empty after field blocks availability",
+    "file": "todo.txt",
+    "line": "Paint after:",
+    "expected": {
+      "record": { "description": "Paint", "status": "open", "projects": [], "contexts": [], "metadata": [{ "key": "after", "value": "" }] },
+      "errors": ["after"],
+      "available": false
+    }
+  },
+  {
+    "name": "An empty element in after blocks availability",
+    "file": "todo.txt",
+    "line": "Paint after:t21,,t22",
+    "expected": {
+      "record": { "description": "Paint", "status": "open", "projects": [], "contexts": [], "metadata": [{ "key": "after", "value": "t21,,t22" }] },
+      "errors": ["after"],
+      "available": false
+    }
+  },
+  {
+    "name": "An invalid ID in after blocks availability",
+    "file": "todo.txt",
+    "line": "Paint after:t21,abc",
+    "expected": {
+      "record": { "description": "Paint", "status": "open", "projects": [], "contexts": [], "metadata": [{ "key": "after", "value": "t21,abc" }] },
+      "errors": ["after"],
+      "available": false
+    }
+  },
+  {
+    "name": "The empty after exception is case-sensitive",
+    "file": "todo.txt",
+    "line": "After: call Maria",
+    "expected": {
+      "record": { "description": "After: call Maria", "status": "open", "projects": [], "contexts": [], "metadata": [] }
+    }
+  },
+  {
+    "name": "An invalid start date blocks availability",
+    "file": "todo.txt",
+    "line": "Book the room t:2027-02-30",
+    "expected": {
+      "record": {
+        "description": "Book the room",
+        "status": "open",
+        "projects": [],
+        "contexts": [],
+        "metadata": [{ "key": "t", "value": "2027-02-30" }]
+      },
+      "errors": ["t"],
+      "available": false
+    }
+  },
+  {
+    "name": "An invalid deadline leaves the action available",
+    "file": "todo.txt",
+    "line": "Book the room due:2027-02-30",
+    "expected": {
+      "record": {
+        "description": "Book the room",
+        "status": "open",
+        "projects": [],
+        "contexts": [],
+        "metadata": [{ "key": "due", "value": "2027-02-30" }]
+      },
+      "warnings": ["due"],
+      "available": true
+    }
+  },
+  {
+    "name": "A cancelled outcome takes precedence over an earlier status",
+    "file": "done.txt",
+    "line": "x Buy paint status:done status:cancelled",
+    "expected": {
+      "record": {
+        "description": "Buy paint",
+        "status": "cancelled",
+        "projects": [],
+        "contexts": [],
+        "metadata": [{ "key": "status", "value": "done" }, { "key": "status", "value": "cancelled" }]
+      },
+      "warnings": ["status"]
+    }
+  },
+  {
+    "name": "A cancelled outcome takes precedence over a later status",
+    "file": "done.txt",
+    "line": "x Buy paint status:cancelled status:done",
+    "expected": {
+      "record": {
+        "description": "Buy paint",
+        "status": "cancelled",
+        "projects": [],
+        "contexts": [],
+        "metadata": [{ "key": "status", "value": "cancelled" }, { "key": "status", "value": "done" }]
+      },
+      "warnings": ["status"]
+    }
+  }
+]

@@ -1,0 +1,3 @@
+2026-12-10 Receive replacement charger who:Supplier
+2026-12-10 Receive the tile samples +kitchen who:Nikos due:2026-12-18
+x 2026-12-09 2026-12-01 Receive the signed lease who:Landlord

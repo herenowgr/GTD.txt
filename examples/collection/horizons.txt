@@ -1,0 +1,4 @@
+2026-12-10 Maintain close family relationships id:h7 parent:h9 h:2
+2026-12-10 Build financial independence h:3
+2026-12-10 Live near enough for several generations of the family to share daily life id:h9 h:4
+2026-12-10 Live with integrity and curiosity h:5

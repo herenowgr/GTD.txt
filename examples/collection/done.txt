@@ -1,0 +1,8 @@
+x (A) 2026-12-12 2026-12-10 Call the venue +new_years_eve @phone
+x 2026-12-18 2026-12-10 Receive venue confirmation +new_years_eve who:Maria from:waitingfor
+x 2026-12-11 2026-12-10 Buy spare decorations status:cancelled
+x 2026-12-11 2026-12-10 Book a photographer id:t41 status:cancelled
+x 2026-12-09 2026-12-01 Measure the walls id:t20
+x 2026-12-09 2026-11-20 Set up the home office +home_office from:projects
+x 2026-12-05 Pay the water bill
+x Return the library books

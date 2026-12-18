@@ -1,0 +1,60 @@
+2026-12-10 Prepare presentation +conference id:t10
+2026-12-10 Collect information +conference id:t11 parent:t10
+2026-12-10 Create slides +conference id:t12 parent:t10 after:t11
+2026-12-10 Rehearse presentation +conference parent:t10 after:t12
+2026-12-10 Renew insurance t:2027-01-01 due:2027-01-15
+2026-12-10 Water plants rec:3d
+2026-12-10 Pay rent due:2027-01-01 rec:+1m
+2026-12-10 Pack for Athens +athens_trip file:checklists/athens-packing.txt
+2026-12-10 Hang the shelves after:t40
+2026-12-10 Send photos to guests after:t41
+2026-12-10 Pay the gym due:2027-01-31 rec:+1m
+2026-12-10 Plan the holiday t:2026-12-01 t:2026-12-20
+2026-12-10 Read the tax notes file:files/Tax%20notes.txt
+2026-12-10 Check the coupon file:files/50%off.txt
+2026-12-10 Review the project archive path:D:/Projects/Archive path:D:/Projects/Tax%20notes.txt
+2026-12-10 Review the draft path:Projects/draft.txt
+(A) 2026-12-10 Call the electrician +home_renovation @phone
+2026-12-10 Buy groceries @shopping
+2026-12-10 Buy decorations +new_years_eve @shopping
+2026-12-10 Prepare playlist +new_years_eve @computer @lowenergy
+2026-12-10 Draft the proposal @computer @highenergy
+2026-12-10 Buy paint id:t21
+2026-12-10 Paint bedroom id:t22 after:t21
+2026-12-10 Move furniture back after:t22
+2026-12-10 Order wallpaper after:t20
+x 2026-12-09 2026-12-02 Pick up the keys id:t23
+2026-12-10 Copy the keys @errands after:t23
+2026-12-10 Choose tiles +kitchen @home
+2026-12-10 Send invitations +housewarming @computer
+2026-12-10 Book the meetup venue id:t50 after:t51
+2026-12-10 Choose the meetup date id:t51 after:t50
+2026-12-10 Review commitments rec:1w
+2026-12-10 Renew permit t:2026-12-25 due:2027-01-01 rec:+1m
+2026-12-10 Water the lawn t:2026-06-01 rec:+1w
+2026-12-10 Clean the filter rec:+1m
+2026-12-10 Pay the invoice rec:5b
+2026-12-10 Back up the laptop @computer id:t60 rec:1w
+2026-12-10 Check the backup @computer after:t60
+2026-12-10 Call accountant @phone est:5m
+2026-12-10 Review contract @computer est:30m
+2026-12-10 Clean garage @home est:2h
+2026-12-10 Read documentation url:https://example.org/docs
+2026-12-10 Prepare proposal file:files/ideas.txt file:files/proposal/brief.pdf
+2026-12-10 Buy batteries @errands store:hardware
+2026-12-10 Renew the parking card due:2026-12-01 due:2026-12-20 rec:+1m
+2026-12-10 Book the dentist t:2027-02-30
+2026-12-10 Order the boxes id:t70
+2026-12-10 Print the labels id:t70
+2026-12-10 Pack the books after:t70
+2026-12-10 Hire a mover id:t71
+2026-12-10 Book the van id:t72
+2026-12-10 Move house after:t71,t72
+2026-12-10 Plan the trip id:t74
+2026-12-10 Book flights parent:t74 after:t74
+2026-12-10 Write the first issue +newsletter id:t73
+2026-12-10 Do the weekly review rec:1w file:checklists/weekly-review.txt
+2026-12-10 Pack for Rome +rome_trip file:checklists/rome-packing.txt
+2026-12-10 Return the drill due:2026-12-20 @errands
+2026-12-10 Label the boxes id:t80 id:t81
+2026-12-10 Stack the boxes after:t81
