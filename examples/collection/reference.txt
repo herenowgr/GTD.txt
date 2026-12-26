@@ -1,0 +1,4 @@
+2026-12-10 Electricity provider contact information
+2026-12-10 Appliance warranty file:files/warranty.pdf
+2026-12-10 Documentation url:https://example.org/docs
+2026-12-10 Old tax notes file:../taxes.pdf

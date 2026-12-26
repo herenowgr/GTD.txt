@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Availability follows start dates and collection-wide prerequisites",
+    "operation": "availability",
+    "date": "2026-12-10",
+    "expected": {
+      "available": [
+        "2026-12-10 Hang the shelves after:t40",
+        "2026-12-10 Order wallpaper after:t20"
+      ],
+      "unavailable": [
+        "2026-12-10 Renew insurance t:2027-01-01 due:2027-01-15",
+        "2026-12-10 Send photos to guests after:t41",
+        "2026-12-10 Check the backup @computer after:t60"
+      ]
+    }
+  },
+  {
+    "name": "An action becomes available on its start date",
+    "operation": "availability",
+    "date": "2027-01-01",
+    "expected": {
+      "available": ["2026-12-10 Renew insurance t:2027-01-01 due:2027-01-15"]
+    }
+  },
+  {
+    "name": "Cycles among prerequisites, subtasks and projects block their members",
+    "operation": "availability",
+    "date": "2026-12-10",
+    "expected": {
+      "available": ["2026-12-10 Choose tiles +kitchen @home"],
+      "cycleMembers": {
+        "todo.txt": [
+          "2026-12-10 Book the meetup venue id:t50 after:t51",
+          "2026-12-10 Choose the meetup date id:t51 after:t50",
+          "2026-12-10 Plan the trip id:t74",
+          "2026-12-10 Book flights parent:t74 after:t74",
+          "2026-12-10 Write the first issue +newsletter id:t73"
+        ],
+        "projects.txt": ["2026-12-10 Launch the newsletter +newsletter after:t73"]
+      }
+    }
+  },
+  {
+    "name": "Completion creates one recurrence from the completion date",
+    "operation": "complete",
+    "date": "2026-12-10",
+    "source": { "file": "todo.txt", "line": "2026-12-10 Water plants rec:3d" },
+    "expected": {
+      "changes": {
+        "todo.txt": {
+          "remove": ["2026-12-10 Water plants rec:3d"],
+          "add": ["2026-12-10 Water plants rec:3d t:2026-12-13"]
+        },
+        "done.txt": { "add": ["x 2026-12-10 2026-12-10 Water plants rec:3d"] }
+      }
+    }
+  },
+  {
+    "name": "Strict recurrence clamps a month-end deadline",
+    "operation": "complete",
+    "date": "2027-01-31",
+    "source": { "file": "todo.txt", "line": "2026-12-10 Pay the gym due:2027-01-31 rec:+1m" },
+    "expected": {
+      "changes": {
+        "todo.txt": {
+          "remove": ["2026-12-10 Pay the gym due:2027-01-31 rec:+1m"],
+          "add": ["2027-01-31 Pay the gym due:2027-02-28 rec:+1m"]
+        },
+        "done.txt": { "add": ["x 2027-01-31 2026-12-10 Pay the gym due:2027-01-31 rec:+1m"] }
+      }
+    }
+  },
+  {
+    "name": "Cancellation creates no recurring successor",
+    "operation": "cancel",
+    "date": "2026-12-10",
+    "source": { "file": "todo.txt", "line": "2026-12-10 Water plants rec:3d" },
+    "expected": {
+      "changes": {
+        "todo.txt": { "remove": ["2026-12-10 Water plants rec:3d"] },
+        "done.txt": { "add": ["x 2026-12-10 2026-12-10 Water plants rec:3d status:cancelled"] }
+      }
+    }
+  },
+  {
+    "name": "Deferring a project writes the destination before removing the source",
+    "operation": "move",
+    "source": { "file": "projects.txt", "line": "2026-12-10 Renovate kitchen +kitchen id:p30" },
+    "destination": "somedaymaybe.txt",
+    "expected": {
+      "afterDestinationWrite": {
+        "somedaymaybe.txt": { "add": ["2026-12-10 Renovate kitchen +kitchen id:p30"] }
+      },
+      "changes": {
+        "projects.txt": { "remove": ["2026-12-10 Renovate kitchen +kitchen id:p30"] },
+        "somedaymaybe.txt": { "add": ["2026-12-10 Renovate kitchen +kitchen id:p30"] }
+      }
+    }
+  }
+]

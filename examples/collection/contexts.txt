@@ -1,0 +1,3 @@
+@home
+@phone
+@shopping
